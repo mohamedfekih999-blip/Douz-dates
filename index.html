@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DOUZ DATES | سوق التمور</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #fff8ed;
+  color: #382315;
+}
+
+/* HEADER */
+
+header {
+  background: #382315;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #f2bd70;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #f2bd70;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 420px;
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+
+  background:
+    linear-gradient(#0007, #0008),
+    url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=85");
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+  line-height: 2;
+}
+
+button {
+  background: #a96a2b;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #75451e;
+  transform: translateY(-2px);
+}
+
+.hero button {
+  margin-top: 25px;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 32px;
+  color: #89501f;
+  margin-bottom: 30px;
+}
+
+/* FORM */
+
+.form-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #00000012;
+  margin-bottom: 60px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9c5ad;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fffdf9;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #d5a66c;
+  border-color: #a96a2b;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.form-box button {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* MARKET */
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.products-header input {
+  max-width: 350px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #00000012;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #ead7bd;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  color: #89501f;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.product-info p {
+  margin: 10px 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  font-size: 25px;
+  font-weight: bold;
+  color: #278044;
+  margin: 15px 0;
+}
+
+.quality {
+  display: inline-block;
+  background: #f3e3cb;
+  color: #75451e;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.seller {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  color: #777;
+}
+
+.phone-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #278044;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.delete-btn {
+  background: #a63d32;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+  grid-column: 1 / -1;
+}
+
+/* FOOTER */
+
+footer {
+  background: #382315;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  line-height: 2;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">🌴 DOUZ DATES</div>
+
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#add">بيع التمور</a>
+    <a href="#market">السوق</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <h1>سوق التمور التونسية</h1>
+
+  <p>
+    من قلب دوز، بوابة الصحراء
+    <br>
+    اشري وبيع أجود أنواع التمور التونسية
+  </p>
+
+  <button onclick="goToForm()">
+    أضف إعلانك الآن
+  </button>
+
+</section>
+
+<main class="container">
+
+  <!-- ADD PRODUCT -->
+
+  <section id="add">
+
+    <h2 class="title">📦 اعرض التمر متاعك</h2>
+
+    <div class="form-box">
+
+      <form id="productForm">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>اسم البائع</label>
+
+            <input
+              type="text"
+              id="seller"
+              placeholder="اسم البائع"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>رقم الهاتف متاع البائع</label>
+
+            <input
+              type="tel"
+              id="phone"
+              placeholder="مثلاً: 20123456"
+              pattern="[0-9 +()-]{8,20}"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>المنطقة</label>
+
+            <input
+              type="text"
+              id="region"
+              placeholder="مثلاً: دوز، قبلي"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>نوع التمر</label>
+
+            <select id="type" required>
+              <option value="">اختار النوع</option>
+              <option>Première</option>
+              <option>Deuxième</option>
+              <option>Majboda</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>جودة التمر</label>
+
+            <select id="quality" required>
+              <option value="">اختار الجودة</option>
+              <option>ممتازة</option>
+              <option>جيدة جداً</option>
+              <option>جيدة</option>
+              <option>عادية</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>السعر للكغ (د.ت)</label>
+
+            <input
+              type="number"
+              id="price"
+              min="0.1"
+              step="0.001"
+              placeholder="مثلاً: 5.500"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>الكمية المتوفرة (كغ)</label>
+
+            <input
+              type="number"
+              id="quantity"
+              min="1"
+              step="1"
+              placeholder="مثلاً: 500"
+              required
+            >
+          </div>
+
+          <div class="form-group full">
+            <label>رابط صورة التمر</label>
+
+            <input
+              type="url"
+              id="image"
+              placeholder="حط رابط الصورة إذا عندك"
+            >
+          </div>
+
+          <div class="form-group full">
+            <label>وصف إضافي</label>
+
+            <textarea
+              id="description"
+              rows="3"
+              placeholder="اكتب تفاصيل على التمر..."
+            ></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit">
+          ➕ نشر الإعلان
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- MARKET -->
+
+  <section id="market">
+
+    <h2 class="title">🌴 التمور المعروضة للبيع</h2>
+
+    <div class="products-header">
+
+      <input
+        type="text"
+        id="search"
+        placeholder="🔍 ابحث عن نوع التمر أو المنطقة..."
+      >
+
+      <button onclick="clearSearch()">
+        عرض الكل
+      </button>
+
+    </div>
+
+    <div class="products" id="products"></div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h3>DOUZ DATES 🌴</h3>
+
+  <p>
+    سوق التمور من دوز إلى جميع أنحاء تونس
+  </p>
+
+  <p>© 2026 Douz Dates</p>
+
+</footer>
+
+<script>
+
+// Products storage
+
+let products = [];
+
+try {
+  products = JSON.parse(
+    localStorage.getItem("douzDatesProducts") || "[]"
+  );
+
+  if (!Array.isArray(products)) {
+    products = [];
+  }
+} catch {
+  products = [];
+}
+
+// Save products
+
+function saveProducts() {
+  localStorage.setItem(
+    "douzDatesProducts",
+    JSON.stringify(products)
+  );
+}
+
+// Go to form
+
+function goToForm() {
+  document.getElementById("add").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// Escape HTML safely
+
+function escapeHTML(text) {
+
+  return String(text).replace(/[&<>"']/g, function(character) {
+
+    const symbols = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return symbols[character];
+  });
+}
+
+// Validate phone number for tel link
+
+function phoneForLink(phone) {
+  return String(phone).replace(/[^0-9+]/g, "");
+}
+
+// Add product
+
+document.getElementById("productForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    const product = {
+
+      id: Date.now(),
+
+      seller: document.getElementById("seller").value.trim(),
+
+      phone: document.getElementById("phone").value.trim(),
+
+      region: document.getElementById("region").value.trim(),
+
+      type: document.getElementById("type").value,
+
+      quality: document.getElementById("quality").value,
+
+      price: Number(document.getElementById("price").value),
+
+      quantity: Number(document.getElementById("quantity").value),
+
+      image: document.getElementById("image").value.trim(),
+
+      description: document.getElementById("description").value.trim()
+    };
+
+    if (
+      !product.seller ||
+      !product.phone ||
+      !product.region ||
+      !product.type ||
+      !product.quality ||
+      product.price <= 0 ||
+      product.quantity <= 0
+    ) {
+      alert("ثبت المعلومات الكل بطريقة صحيحة");
+      return;
+    }
+
+    products.unshift(product);
+
+    saveProducts();
+
+    displayProducts();
+
+    this.reset();
+
+    document.getElementById("market").scrollIntoView({
+      behavior: "smooth"
+    });
+
+    alert("تم نشر إعلانك بنجاح!");
+  }
+);
+
+// Display products
+
+function displayProducts(searchText = "") {
+
+  const container = document.getElementById("products");
+
+  container.innerHTML = "";
+
+  const filteredProducts = products.filter(product => {
+
+    const text = (
+      product.type + " " +
+      product.region + " " +
+      product.seller + " " +
+      product.quality
+    ).toLowerCase();
+
+    return text.includes(searchText.toLowerCase());
+  });
+
+  if (filteredProducts.length === 0) {
+
+    container.innerHTML = `
+      <div class="empty">
+        <h3>لا توجد إعلانات حالياً</h3>
+        <p>كن أول شخص يعرض التمر متاعه!</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  filteredProducts.forEach(product => {
+
+    const card = document.createElement("div");
+
+    card.className = "product-card";
+
+    const imageURL = product.image ||
+      "https://images.unsplash.com/photo-1543218024-57a70143c369?auto=format&fit=crop&w=800&q=85";
+
+    const phone = product.phone || "";
+
+    card.innerHTML = `
+
+      <img
+        src="${escapeHTML(imageURL)}"
+        alt="تمر ${escapeHTML(product.type)}"
+      >
+
+      <div class="product-info">
+
+        <h3>${escapeHTML(product.type)}</h3>
+
+        <span class="quality">
+          الجودة: ${escapeHTML(product.quality)}
+        </span>
+
+        <p>
+          📍 المنطقة:
+          ${escapeHTML(product.region)}
+        </p>
+
+        <p>
+          📦 الكمية:
+          ${product.quantity} كغ
+        </p>
+
+        <div class="price">
+          ${product.price.toFixed(3)} د.ت / كغ
+        </div>
+
+        <p>
+          ${escapeHTML(product.description || "تمر تونسي")}
+        </p>
+
+        <div class="seller">
+          👤 البائع:
+          ${escapeHTML(product.seller)}
+        </div>
+
+        <p>
+          📞 رقم الهاتف:
+          ${escapeHTML(phone)}
+        </p>
+
+        <a
+          class="phone-link"
+          href="tel:${escapeHTML(phoneForLink(phone))}"
+        >
+          اتصل بالبائع
+        </a>
+
+        <button
+          class="delete-btn"
+          onclick="deleteProduct(${product.id})"
+        >
+          حذف الإعلان
+        </button>
+
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// Delete product
+
+function deleteProduct(id) {
+
+  const confirmed = confirm(
+    "هل أنت متأكد من حذف الإعلان؟"
+  );
+
+  if (!confirmed) return;
+
+  products = products.filter(product => product.id !== id);
+
+  saveProducts();
+
+  displayProducts(
+    document.getElementById("search").value
+  );
+}
+
+// Search products
+
+document.getElementById("search").addEventListener(
+  "input",
+  function() {
+    displayProducts(this.value);
+  }
+);
+
+// Show all products
+
+function clearSearch() {
+
+  document.getElementById("search").value = "";
+
+  displayProducts();
+}
+
+// Load products
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
+
+
